@@ -1,0 +1,6 @@
+{
+  "name": "SDA Matrimony",
+  "description": "A premium Christian matrimony platform built for the Seventh-day Adventist community to find faith-centered life partners.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

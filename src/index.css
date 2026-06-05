@@ -1,0 +1,483 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* Modern CSS variables registration for smooth background gradient transitions */
+@property --bg-gradient-start {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #eff6ff;
+}
+
+@property --bg-gradient-via {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #faf5ff;
+}
+
+@property --bg-gradient-end {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fce7f3;
+}
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+}
+
+:root {
+  /* Premium Matrimony Vibrant Pink and Blue design system */
+  --bg-gradient-start: #eff6ff; /* Soft warm blue blush */
+  --bg-gradient-via: #faf5ff;   /* Soft violet/white */
+  --bg-gradient-end: #fce7f3;   /* Soft pastel rose pink */
+  
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(236, 72, 153, 0.08), 0 8px 32px 0 rgba(59, 130, 246, 0.05); /* Pink and blue glass shadow */
+  
+  --scrollbar-thumb: #ec4899; /* Fallback pink scrollbar */
+  --scrollbar-track: rgba(255, 255, 255, 0.1);
+
+  --accent-color: #ec4899; /* pink-500 */
+  
+  color-scheme: light dark;
+}
+
+/* Dark mode theme variables */
+.dark {
+  --bg-gradient-start: #080c1a; /* Dark sapphire blue */
+  --bg-gradient-via: #120712;   /* Dark violet/black */
+  --bg-gradient-end: #0f0b21;   /* Dark rose/plum */
+  
+  --glass-bg: rgba(15, 23, 42, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  
+  --scrollbar-thumb: #f472b6; /* Pink scrollbar */
+  --scrollbar-track: rgba(30, 9, 21, 0.5);
+
+  --accent-color: #f472b6; /* pink-400 */
+}
+
+* {
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%), /* Vibrant blue glow */
+              radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.18) 0px, transparent 50%), /* Vibrant pink glow */
+              radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.12) 0px, transparent 50%), /* Indigo glow */
+              linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
+  color: light-dark(#111827, #ffffff);
+  transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              --bg-gradient-start 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              --bg-gradient-end 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+}
+
+/* Scrollbar customization using standard features */
+html, body, select, textarea, div {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+/* Custom Scrollbar with beautiful gradient */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6 0%, #ec4899 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2563eb 0%, #db2777 100%);
+}
+
+/* Custom classes for Glassmorphism effects */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px 0 rgba(59, 130, 246, 0.15); /* Blue-glow highlight */
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%); /* Pink to Blue */
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .text-gradient {
+  background: linear-gradient(135deg, #f472b6 0%, #60a5fa 100%); /* Pink-400 to Blue-400 */
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom animation keyframes */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Heartbeat pulse micro-animation */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  40% { transform: scale(1.03); }
+  60% { transform: scale(1.12); }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 2s infinite ease-in-out;
+}
+
+/* Pulse glow keyframes for visual focus */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(236, 72, 153, 0.15), 0 0 10px rgba(59, 130, 246, 0.15); }
+  50% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.4), 0 0 25px rgba(59, 130, 246, 0.3); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+/* Smooth slide-up container transition */
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Skeleton loader shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 25%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Custom scrollbar for horizontal containers */
+.horizontal-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 1.5rem;
+  padding: 0.5rem 0.25rem 1rem 0.25rem;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── ADDITIONAL MODERN SYSTEM-WIDE ANIMATIONS & INTERACTIONS ── */
+
+/* Page Mount Fades */
+main, .animate-fade-in {
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Interactive Hover Scale on Clickable Buttons */
+button, .btn-interactive {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-1.5px) scale(1.025) !important;
+  filter: brightness(1.05);
+}
+button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98) !important;
+}
+
+/* Dynamic Focus Effects on Forms & Input Fields */
+input, select, textarea {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+input:focus, select:focus, textarea:focus {
+  transform: translateY(-1.5px) !important;
+  box-shadow: 0px 8px 24px rgba(236, 72, 153, 0.08) !important;
+}
+
+/* Targeted smooth theme transition classes for UI elements */
+.theme-transition,
+.glass-panel,
+.glass-card,
+header,
+aside,
+main,
+h1, h2, h3, h4, h5, h6,
+p,
+span,
+label {
+  transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              --bg-gradient-start 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              --bg-gradient-via 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              --bg-gradient-end 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── VIEW TRANSITIONS CUSTOM ANIMATION STYLES ── */
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+}
+
+/* Higher z-index for the transition destination theme */
+.dark::view-transition-old(root) {
+  z-index: 1;
+}
+.dark::view-transition-new(root) {
+  z-index: 999;
+}
+
+::view-transition-old(root) {
+  z-index: 999;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* ── SYSTEM-WIDE TEXT BRIGHTNESS & READABILITY OVERRIDES (DARK MODE) ── */
+.dark {
+  color: #ffffff !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700 {
+  color: #ffffff !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-550,
+.dark .text-slate-500 {
+  color: #f1f5f9 !important; /* slate-100 */
+}
+
+.dark .text-slate-400 {
+  color: #e2e8f0 !important; /* slate-200 */
+}
+
+.dark .text-slate-350,
+.dark .text-slate-300 {
+  color: #f8fafc !important; /* slate-50 */
+}
+
+/* Boost form field text contrast */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #cbd5e1 !important; /* slate-300 */
+}
+
+.dark input, 
+.dark select, 
+.dark textarea {
+  color: #ffffff !important;
+}
+
+/* ── LIGHT THEME READABILITY OVERRIDES ──
+   Ensure admin (root) app light theme uses darker text for legibility
+   on semi-transparent glass backgrounds.
+*/
+:root:not(.dark) {
+  color: #0b1220 !important;
+}
+
+:root:not(.dark) .text-slate-400 { color: #475569 !important; }
+:root:not(.dark) .text-slate-500 { color: #334155 !important; }
+:root:not(.dark) .text-slate-600 { color: #1f2937 !important; }
+:root:not(.dark) .text-slate-700 { color: #0f1724 !important; }
+:root:not(.dark) .text-slate-800 { color: #0b1220 !important; }
+
+:root:not(.dark) input::placeholder, :root:not(.dark) textarea::placeholder {
+  color: #94a3b8 !important; opacity: 1;
+}
+
+/* Ensure glass panels inherit readable text color in light theme */
+:root:not(.dark) .glass-panel,
+:root:not(.dark) .glass-card {
+  color: inherit !important;
+}
+
+/* Refined light-theme readability system for the admin UI.
+   Uses a slate-based hierarchy instead of forcing everything to black.
+*/
+:root:not(.dark) {
+  --ui-text-primary: #0f172a;
+  --ui-text-secondary: #334155;
+  --ui-text-tertiary: #475569;
+  --ui-icon-color: #334155;
+}
+
+:root:not(.dark) body,
+:root:not(.dark) header,
+:root:not(.dark) aside,
+:root:not(.dark) main {
+  color: var(--ui-text-primary) !important;
+}
+
+:root:not(.dark) p,
+:root:not(.dark) span,
+:root:not(.dark) a,
+:root:not(.dark) li,
+:root:not(.dark) label,
+:root:not(.dark) small,
+:root:not(.dark) button,
+:root:not(.dark) input,
+:root:not(.dark) textarea,
+:root:not(.dark) select {
+  color: var(--ui-text-secondary) !important;
+  opacity: 1 !important;
+}
+
+:root:not(.dark) .font-display,
+:root:not(.dark) h1,
+:root:not(.dark) h2,
+:root:not(.dark) h3,
+:root:not(.dark) h4,
+:root:not(.dark) h5,
+:root:not(.dark) h6 {
+  color: var(--ui-text-primary) !important;
+}
+
+:root:not(.dark) .text-slate-300 { color: #94a3b8 !important; }
+:root:not(.dark) .text-slate-400 { color: var(--ui-text-tertiary) !important; }
+:root:not(.dark) .text-slate-500 { color: var(--ui-text-tertiary) !important; }
+:root:not(.dark) .text-slate-600 { color: var(--ui-text-secondary) !important; }
+:root:not(.dark) .text-slate-700 { color: var(--ui-text-primary) !important; }
+:root:not(.dark) .text-slate-800 { color: var(--ui-text-primary) !important; }
+
+:root:not(.dark) .glass-panel,
+:root:not(.dark) .glass-card,
+:root:not(.dark) .glass-nav,
+:root:not(.dark) .glass-footer {
+  color: inherit !important;
+}
+
+:root:not(.dark) svg {
+  color: var(--ui-icon-color) !important;
+}
+
+:root:not(.dark) input::placeholder,
+:root:not(.dark) textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+/* ── PORTAL DYNAMIC ANIMATIONS ── */
+
+/* Animated background blob drifting keyframes */
+@keyframes blob-drift-slow {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  33% { transform: translate(60px, -40px) scale(1.12) rotate(120deg); }
+  66% { transform: translate(-40px, 50px) scale(0.92) rotate(240deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(360deg); }
+}
+
+@keyframes blob-drift-medium {
+  0% { transform: translate(0px, 0px) scale(1) rotate(360deg); }
+  50% { transform: translate(-80px, 40px) scale(1.18) rotate(180deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+}
+
+@keyframes blob-drift-fast {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  33% { transform: translate(-30px, -60px) scale(0.88) rotate(90deg); }
+  66% { transform: translate(40px, 30px) scale(1.08) rotate(180deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(360deg); }
+}
+
+.animate-blob-slow {
+  animation: blob-drift-slow 25s ease-in-out infinite;
+}
+
+.animate-blob-medium {
+  animation: blob-drift-medium 20s ease-in-out infinite;
+}
+
+.animate-blob-fast {
+  animation: blob-drift-fast 18s ease-in-out infinite;
+}
+
+/* Global button click ripple feedback effect */
+.click-feedback-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple-out 0.55s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  z-index: 99;
+}
+
+@keyframes ripple-out {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Popping chat message bubble transition */
+.message-bubble-animate {
+  animation: bubble-pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes bubble-pop-in {
+  from {
+    transform: scale(0.85) translateY(15px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+
